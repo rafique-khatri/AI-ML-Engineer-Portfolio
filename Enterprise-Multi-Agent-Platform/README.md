@@ -46,3 +46,24 @@ Phase 3 Agentic AI Enhancements
 
 ## License
 MIT
+
+name: Multi-Agent-Platform
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: pip install -r requirements.txt
+
+      - run: pytest
+
+      - run: docker build -t agents .
+
+      - run: docker-compose up -d

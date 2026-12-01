@@ -46,3 +46,22 @@ Phase 3 Agentic AI Enhancements
 
 ## License
 MIT
+
+name: Product-Copilot-CI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: pip install -r requirements.txt
+
+      - run: pytest
+
+      - run: docker build .

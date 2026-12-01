@@ -46,3 +46,62 @@ Phase 3 Agentic AI Enhancements
 
 ## License
 MIT
+
+# Mermaid Architecture
+flowchart LR
+
+A[Business User]
+B[FastAPI Gateway]
+C[LLM Agent]
+D[SQL Generator]
+E[PostgreSQL]
+F[Analytics Engine]
+G[Forecast Engine]
+H[Dashboard Generator]
+I[Executive Insights]
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G --> H
+H --> I
+
+name: CI-CD
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r requirements.txt
+
+      - run: pytest
+
+      - run: docker build -t ai-data-analyst-agent .
+
+      """AI-Data-Analyst-Agent
+│
+├── docs
+├── architecture
+├── src
+├── tests
+├── deployment
+├── demo
+├── datasets
+├── notebooks
+├── Dockerfile
+├── docker-compose.yml
+└── README.md"""

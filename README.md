@@ -1,3 +1,15 @@
+# Overview
+Business Problem
+Market Research Workflow
+PRD Automation
+Roadmap Generation
+Sprint Planning
+Product Analytics
+Architecture
+Azure Deployment
+AWS Deployment
+Future Enhancements
+
 # AI/ML Engineer & MLOps Portfolio
 
 ## 📄 AI/ML & GenAI Portfolio Case Studies

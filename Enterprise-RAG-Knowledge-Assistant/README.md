@@ -46,3 +46,57 @@ Phase 3 Agentic AI Enhancements
 
 ## License
 MIT
+
+# Mermaid Diagrams----
+"""flowchart TD
+
+A[PDF DOCX SharePoint]
+B[Document Loader]
+C[Chunking]
+D[Embeddings]
+E[Vector Store]
+F[RAG Engine]
+G[LLM]
+H[Answer + Citations]
+
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F
+F --> G
+G --> H"""
+
+name: RAG Pipeline
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test-rag:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: python -m pip install -r requirements.txt
+
+      - run: pytest tests/
+
+      - run: docker build -t enterprise-rag .
+
+      """AZURE ARCHITECTURE"""
+Users
+ ↓
+Azure Front Door
+ ↓
+API Management
+ ↓
+Azure OpenAI
+ ↓
+Azure AI Search
+ ↓
+Cosmos DB
+ ↓
+Application Insights
